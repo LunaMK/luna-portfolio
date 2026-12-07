@@ -56,10 +56,20 @@
             </h3>
 
             <p
-              class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6 font-medium line-clamp-4 md:line-clamp-5 flex-1"
+              class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-medium flex-1"
+              :class="isExpanded(project.title) ? '' : 'line-clamp-4 md:line-clamp-5'"
             >
               {{ project.description }}
             </p>
+            <button
+              v-if="project.description.length > 140"
+              type="button"
+              :aria-expanded="isExpanded(project.title)"
+              class="mt-2 mb-6 self-start py-1 text-xs font-bold uppercase tracking-widest text-primary-600 dark:text-primary-300 hover:text-primary-500 transition-colors"
+              @click="toggleDescription(project.title)"
+            >
+              {{ isExpanded(project.title) ? 'Show less' : 'Read more' }}
+            </button>
 
             <div
               v-if="projectLinks(project).length"
@@ -104,6 +114,16 @@ type ProjectLink = {
   label: string
   icon: string
   url: string
+}
+
+const expanded = ref<Record<string, boolean>>({})
+
+function isExpanded(title: string) {
+  return !!expanded.value[title]
+}
+
+function toggleDescription(title: string) {
+  expanded.value[title] = !expanded.value[title]
 }
 
 const gradients = [
